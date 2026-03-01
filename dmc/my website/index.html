@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Computer Class | Kawthaung</title>
+    <style>
+        :root {
+            --primary-blue: #002b5c;
+            --secondary-blue: #0056b3;
+            --gold: #ffd700;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+        }
+
+        body { 
+            font-family: 'Segoe UI', 'Pyidaungsu', Arial, sans-serif; 
+            margin: 0; 
+            line-height: 1.6; 
+            color: var(--text-dark); 
+            background-color: var(--light-bg); 
+        }
+        
+        /* Header Section */
+        header { 
+            background: linear-gradient(135deg, #001a33, #003366); 
+            color: white; 
+            padding: 4rem 1rem; 
+            text-align: center; 
+            border-bottom: 4px solid var(--gold); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+        }
+
+        .main-logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+            background-color: #000;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .main-logo:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .header-title { 
+            font-size: clamp(2rem, 5vw, 3.5rem); 
+            font-weight: 800; 
+            letter-spacing: -1px;
+            text-transform: uppercase; 
+            color: #ffffff; 
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+            margin: 0 0 10px 0; 
+        }
+
+        .header-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container { 
+            width: 90%; 
+            max-width: 1100px; 
+            margin: auto; 
+            padding: 60px 0; 
+        }
+        
+        /* Course Grid */
+        .courses { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 50px; 
+        }
+
+        .card { 
+            background: white; 
+            border-radius: 20px; 
+            padding: 40px 20px; 
+            text-align: center; 
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: var(--secondary-blue);
+        }
+
+        .card h3 { 
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Student Section */
+        .student-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px;
+            background: #fff;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .btn-view {
+            display: inline-block;
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .btn-view:hover {
+            background-color: white;
+            color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+        }
+
+        /* Registration Form */
+        .registration-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            margin: 40px 0;
+            border-left: 8px solid var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Ensures padding doesn't break width */
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section */
+        .contact-card { 
+            background: white; 
+            padding: 50px; 
+            border-radius: 30px; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08); 
+            text-align: center; 
+            border-top: 8px solid var(--primary-blue);
+            margin-top: 40px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn { 
+            padding: 14px 30px; 
+            text-decoration: none; 
+            border-radius: 12px; 
+            font-weight: 600; 
+            transition: 0.3s; 
+        }
+
+        .btn-phone { background: #10b981; color: white; }
+        .btn-email { background: var(--primary-blue); color: white; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        footer { 
+            background: #000d1a; 
+            color: rgba(255,255,255,0.7); 
+            text-align: center; 
+            padding: 40px; 
+            margin-top: 80px; 
+        }
+
+        @media (max-width: 600px) {
+            .container { width: 95%; }
+            .contact-card, .registration-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png.png" alt="Diamond Computer Logo" class="main-logo">
+    <h1 class="header-title">Diamond Computer Class</h1>
+    <p class="header-subtitle">မင်္ဂလာပါ ခင်ဗျား။ ဒိုင်မွန်း ကွန်ပျူတာ သင်တန်းကျောင်းမှ နွေးထွေးပျူငှာစွာ ကြိုဆိုပါတယ် ခင်ဗျား</p>
+</header>
+
+<div class="container">
+    <div class="courses">
+        <div class="card">
+            <h3>💎 Basic Computer</h3>
+            <p>Windows, Word, Excel & Powerpoint အခြေခံများကို စနစ်တကျ သင်ကြားပေးပါသည်။</p>
+        </div>
+        <div class="card">
+            <h3>📈 Advanced Office</h3>
+            <p>ရုံးလုပ်ငန်းသုံး Advanced Excel Formula များနှင့် Document စနစ်များကို ကျွမ်းကျင်စေရမည်။</p>
+        </div>
+        <div class="card">
+            <h3>🎨 Graphic & Web</h3>
+            <p>ဒီဇိုင်းပိုင်းနှင့် အခြေခံ Website တည်ဆောက်ပုံများကို စိတ်ဝင်စားသူများအတွက်။</p>
+        </div>
+    </div>
+
+    <div class="student-section">
+        <h2>သင်တန်းသားမှတ်တမ်း</h2>
+       
+        <a href="index.html.HTML" target="_blank" class="btn-view">တက်ရောက်အောင်မြင်ခဲ့ သူများ</a>
+    </div>
+
+    <div class="registration-card">
+        <h2 style="text-align: center; color: var(--primary-blue); margin-top: 0;">သင်တန်းအပ်နှံရန် စာရင်းပေးသွင်းပါ</h2>
+        
+        <form action="mailto:diamondcomputer.kawthaung@gmail.com" method="post" enctype="text/plain">
+            <div class="form-group">
+                <label>အမည် (Name)</label>
+                <input type="text" name="Student_Name" placeholder="သင်၏ အမည်ကို ရေးပါ" required>
+            </div>
+            <div class="form-group">
+                <label>ဖုန်းနံပါတ် (Phone Number)</label>
+                <input type="tel" name="Phone_Number" placeholder="09xxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+                <label>တက်ရောက်လိုသော သင်တန်း</label>
+                <select name="Selected_Course">
+                    <option value="Basic Computer">Basic Computer</option>
+                    <option value="Advanced Office">Advanced Office</option>
+                    <option value="Graphic & Web Design">Graphic & Web Design</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit">စာရင်းပေးသွင်းမည်</button>
+        </form>
+    </div>
+
+    <div class="contact-card">
+        <h2>လူကိုယ်တိုင် လာရောက်စုံစမ်းရန်</h2>
+        <p style="font-size: 1.1rem; color: #475569;">📍 စွယ်တော်လမ်း၊ ညောင်လေးပင် ဘုန်းကြီးကျောင်းအနီး၊ လေးမိုင်၊ ကော့သောင်းမြို့။</p>
+        <div class="contact-buttons">
+            <a href="tel:09790124625" class="btn btn-phone">📞 09 790 124625</a>
+            <a href="mailto:diamondcomputer.kawthaung@gmail.com" class="btn btn-email">✉️ Email ပို့ရန်</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Diamond Computer Class - Kawthaung. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
